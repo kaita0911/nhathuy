@@ -1,0 +1,462 @@
+@use 'common/variables' as *;
+@use 'common/mixin' as *;
+@use 'cart';
+
+.c-filter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+
+    #filterForm {
+        select {
+            width: 25rem;
+            border: 1px solid #ccc;
+            padding: 0.7rem;
+            border-radius: 0.5rem;
+        }
+    }
+}
+
+.product-item {
+    padding: 0.5rem;
+    position: relative;
+    border: 1px solid #eee;
+    background: #FFF;
+    border-radius: 0.5rem;
+
+    @include mq('md', min) {
+        padding: 1rem;
+    }
+
+
+    &__img {
+        display: block;
+        position: relative;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+    }
+
+    &__ttl {
+        font-size: 1.3rem;
+        line-height: 1.4;
+        margin: 0.5rem 0;
+        display: block;
+        text-align: center;
+        text-transform: capitalize;
+
+        @include mq('md', min) {
+            font-size: 1.7rem;
+            line-height: 1.5;
+        }
+    }
+}
+
+.product-detail {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+
+
+    @include mq('md') {
+        flex-direction: column;
+        overflow: hidden;
+        gap: 2rem;
+    }
+
+    &__left {
+
+        overflow: hidden;
+
+        @include mq('md', min) {
+
+            flex: 0 0 55%;
+            order: 1;
+        }
+
+        @include mq('md') {
+            flex: 0 0 100%;
+            width: 100%;
+        }
+
+        .product-gallery {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            overflow: hidden;
+            position: relative;
+
+            @include mq('md', min) {
+                max-height: 88.7rem;
+                flex-direction: row-reverse;
+            }
+
+            @include mq('md') {
+                width: 100%;
+                order: 1;
+                flex-direction: column;
+            }
+
+            .gallery-thumbs {
+                @include mq('md') {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 3.5rem;
+                }
+
+                @include mq('md', min) {
+                    width: 12rem;
+                }
+
+                .image-item {
+                    margin-bottom: 0.5rem;
+                    height: 3.5rem;
+                    overflow: hidden;
+                    width: 100% !important;
+
+                    @include mq('md', min) {
+                        margin-bottom: 0.75rem;
+                        height: 10rem;
+                    }
+
+                    &.slick-current img {
+                        opacity: 1;
+                        border-color: #007bff;
+
+                    }
+
+                    img {
+
+                        border-radius: 0.3rem;
+                        cursor: pointer;
+                        border: 1px solid transparent;
+
+                        @include mq('md', min) {
+                            opacity: 0.6;
+                            border: 2px solid transparent;
+                            border-radius: 1rem;
+                        }
+
+                    }
+
+                }
+
+                /* Nếu ít hơn 5 hình → đứng yên */
+                &.slick-initialized.slick-slider:not(.slick-vertical) .slick-track {
+                    transform: translate3d(0, 0, 0) !important;
+                    display: flex;
+                    flex-direction: column;
+                    width: 100% !important;
+                }
+            }
+        }
+
+        .gallery-right {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+
+            @include mq('md') {
+                width: 100%;
+            }
+
+
+            .gallery-arrows {
+                position: absolute;
+                bottom: 1rem;
+                right: 1rem;
+                display: flex;
+                gap: 1rem;
+
+                @include mq('md', min) {
+                    bottom: 2rem;
+                    right: 2rem;
+                }
+
+                .slick-arrow {
+                    width: 2.2rem;
+                    height: 2.2rem;
+                    border-radius: 50%;
+                    background: #fff;
+                    border: #d1d5db;
+                    font-size: 1rem;
+                    cursor: pointer;
+                    top: auto;
+                    transform: none;
+                    position: relative;
+
+                    @include mq('md', min) {
+                        width: 3.8rem;
+                        height: 3.8rem;
+                        font-size: 1.3rem;
+                    }
+
+                    &:hover {
+                        background: $hover;
+                    }
+                }
+
+
+            }
+
+
+        }
+
+        .gallery-main img {
+            width: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+    }
+
+    &__meta {
+        order: 2;
+
+        @include mq('md', min) {
+            flex: 0 0 41.9%;
+            position: sticky;
+            top: 3%;
+            height: 24vw;
+        }
+
+        @include mq('md') {
+            flex: 0 0 100%;
+        }
+
+        &__short {
+            margin: 1rem 0;
+        }
+    }
+
+    .box-order {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .box-attribute {
+        margin: 3rem 0;
+
+        &__ttl {
+            font-weight: 500;
+            font-size: 1.6rem;
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        &__lst {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+
+            &__item {
+                display: flex;
+                cursor: pointer;
+
+                input[type="radio"] {
+                    position: absolute;
+                    opacity: 0;
+                    pointer-events: none;
+
+                    &:checked+span {
+                        border-color: #007bff;
+                        background-color: #007bff22;
+                    }
+                }
+
+                .cuz-att {
+                    border: 1px solid #ddd;
+                    border-radius: 50%;
+                    width: 4.5rem;
+                    height: 4.5rem;
+                    display: flex;
+
+                    .bg-color {
+                        position: relative;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        width: 100%;
+                        height: 100%;
+                        border-radius: 50%;
+                        border: 2px solid #fff;
+                    }
+                }
+
+            }
+
+        }
+
+    }
+}
+
+.product-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+
+    @include mq('md', min) {
+        gap: 1.5rem;
+    }
+
+    .price-current {
+        color: red;
+        font-weight: bold;
+        font-size: 1.4rem;
+
+        @include mq('md', min) {
+            font-size: 1.8rem;
+        }
+    }
+
+    .price-old {
+        text-decoration: line-through;
+        color: #777;
+        font-size: 1.2rem;
+
+        @include mq('md', min) {
+            font-size: 1.6rem;
+        }
+    }
+
+    &.--detail {
+        margin: 1rem 0;
+
+        .price-current {
+            font-size: 1.6rem;
+
+            @include mq('md', min) {
+                font-size: 2.6rem;
+            }
+        }
+
+        .price-old {
+            font-size: 1.4rem;
+
+            @include mq('md', min) {
+                font-size: 1.8rem;
+            }
+        }
+    }
+}
+
+.discount {
+    background: #dc2626;
+    color: #fff;
+    padding: 0.1rem 0.3rem;
+    border-radius: 0.5rem;
+    font-size: 1.2rem;
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    z-index: 1;
+
+    @include mq('md', min) {
+        padding: 0.2rem 0.6rem;
+        font-size: 1.4rem;
+    }
+
+    &.--detail {
+        position: relative;
+        top: auto;
+        right: auto;
+    }
+}
+
+.p-product {
+    background: #eee;
+    padding: 4rem 0;
+
+    &-wrap {
+        display: grid;
+        margin-top: 1rem;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+
+        @include mq('md', min) {
+            margin-top: 2rem;
+            gap: 2rem;
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+}
+
+.product-detail {
+    &__buttons {
+        display: flex;
+        gap: 1rem;
+        flex: 1;
+
+        .btn-cart {
+            width: 100%;
+            background: #ffc84a;
+            border: none;
+            height: 3.5rem;
+            font-size: 1.4rem;
+            border-radius: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            outline: none !important;
+
+            @include mq('md', min) {
+                padding: 1.5rem 3rem;
+                font-size: 1.7rem;
+                height: auto;
+            }
+
+            &:hover {
+                background: #fab005;
+            }
+
+            .ic_cart {
+                display: inline-block;
+                background: url(../assets/images/ic_cart_2.svg) no-repeat top center;
+                width: 2.2rem;
+                height: 2rem;
+                background-size: contain;
+            }
+        }
+    }
+}
+
+.product-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    width: 100%;
+
+    @include mq('md', min) {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 2rem;
+
+    }
+
+    &__img {
+        overflow: hidden;
+        border-radius: 0.5rem;
+        height: 17rem;
+        display: block;
+
+        @include mq('md', min) {
+            height: 22rem;
+        }
+    }
+}
+
+.p-products {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, 1fr);
+
+    @include mq('md', min) {
+        gap: 3rem;
+        grid-template-columns: repeat(4, 1fr);
+    }
+}

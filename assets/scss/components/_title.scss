@@ -1,0 +1,41 @@
+@use "../common/mixin" as *;
+@use "../common/variables" as *;
+
+.ttl01 {
+    font-size: 1.7rem;
+
+    @include mq('md', min) {
+        font-size: 2.7rem;
+    }
+}
+
+.ttl02 {
+    text-align: center;
+    text-transform: uppercase;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 3rem;
+    padding-bottom: 1rem;
+
+    &:after {
+        position: absolute;
+        content: "";
+        left: 0;
+        right: 0;
+        margin: auto;
+        width: 4rem;
+        height: 2px;
+        background: $primary;
+        bottom: 0;
+    }
+}
+
+.title-page {
+    h1 {
+        @include mq('md') {
+            font-size: 2rem;
+        }
+    }
+}

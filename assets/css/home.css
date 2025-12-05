@@ -1,0 +1,156 @@
+.p-mv {
+  position: relative;
+}
+.p-mv .img {
+  width: 100%;
+}
+.p-mv .slick-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  bottom: 1rem;
+  left: 0;
+  right: 0;
+  gap: 0.5rem;
+}
+@media (min-width: 768px) {
+  .p-mv .slick-dots {
+    gap: 1rem;
+  }
+}
+.p-mv .slick-dots li {
+  width: 1rem;
+  height: 1rem;
+}
+@media (min-width: 768px) {
+  .p-mv .slick-dots li {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+.p-mv .slick-dots li.slick-active button {
+  background: #ff7409;
+}
+.p-mv .slick-dots li button {
+  width: 100%;
+  padding: 0;
+  height: 100%;
+  border-radius: 50%;
+  color: transparent;
+  border: none;
+  cursor: pointer;
+}
+.product-home {
+  margin: 3rem 0;
+  position: relative;
+}
+.product-home .slick-list {
+  margin: 0 -0.5rem;
+}
+@media (min-width: 768px) {
+  .product-home .slick-list {
+    margin: 0 -1.5rem;
+  }
+}
+
+.p-partner {
+  background: #ff7409;
+  padding: 2rem 0;
+}
+.p-partner .js-partner {
+  margin: 0 -0.5rem;
+}
+@media (min-width: 768px) {
+  .p-partner .js-partner {
+    margin: 0 -1.5rem;
+  }
+}
+.p-partner .item {
+  margin: 0 0.5rem;
+  padding: 1rem;
+  display: block;
+  height: 10rem;
+  background: #FFF;
+}
+@media (min-width: 768px) {
+  .p-partner .item {
+    margin: 0 1.5rem;
+    height: 9rem;
+  }
+}
+
+.p-services {
+  padding: 5rem 0;
+}
+.p-services-wrap {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .p-services-wrap {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+  }
+}
+.p-services .services-item {
+  display: block;
+  overflow: hidden;
+  position: relative;
+}
+.p-services .services-item img {
+  height: 17rem;
+}
+@media (min-width: 768px) {
+  .p-services .services-item img {
+    height: 25rem;
+  }
+}
+.p-services .services-item h3 {
+  background: #ff7409;
+  color: #FFF;
+  font-size: 1.4rem;
+  width: 100%;
+  text-align: center;
+  padding: 0.5rem 1rem;
+}
+@media (min-width: 768px) {
+  .p-services .services-item h3 {
+    padding: 1rem 0;
+    font-size: 1.6rem;
+    position: absolute;
+    bottom: 0;
+  }
+}
+
+.p-news {
+  padding: 5rem 0;
+}
+@media (min-width: 768px) {
+  .p-news .news-item {
+    margin: 0 1.5rem;
+  }
+}
+.p-news .news-item__img {
+  display: block;
+  overflow: hidden;
+  height: 25rem;
+}
+.p-news .news-item__ttl {
+  margin: 1rem 0;
+  font-size: 1.7rem;
+  line-height: 1.4;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.p-news .news-item__short {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}

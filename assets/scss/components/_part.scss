@@ -1,0 +1,624 @@
+@use "../common/mixin" as *;
+@use "../common/variables" as *;
+
+.pc {
+    @include mq("md") {
+        display: none !important;
+    }
+}
+
+.sp {
+    @include mq("md", min) {
+        display: none !important;
+    }
+}
+
+.hide {
+    display: none !important;
+}
+
+.nospace {
+    @include leadingTrim(var(--lh, var(--lineheight-base)));
+}
+
+.mrg-15 {
+    margin: 0 0.5rem;
+
+    @include mq("md", min) {
+        margin: 0 1.5rem;
+    }
+}
+
+.breadcumb {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1rem 0;
+    flex-wrap: wrap;
+
+    @include mq("md", min) {
+        gap: 1rem;
+    }
+
+    li {
+        list-style: none;
+
+        @include mq("md", min) {
+            font-size: 1.6rem;
+        }
+
+        a {
+
+            margin-right: 0.1rem;
+            font-size: 1.3rem;
+
+            @include mq("md", min) {
+                font-size: 1.6rem;
+                margin-right: 0.5rem;
+            }
+
+            &:hover {
+                color: $primary;
+            }
+        }
+
+        span {
+            color: $primary;
+
+            @include mq("md", min) {
+                font-size: 1.6rem;
+            }
+        }
+    }
+}
+
+.artseed-body {
+    padding-bottom: 4rem;
+
+    @include mq("md", min) {
+        margin-top: 2rem;
+    }
+}
+
+.hover {
+    transition: all 0.3s;
+
+    &:hover {
+        color: $primary !important;
+    }
+}
+
+//img///
+.img-scale {
+    width: 100%;
+    height: 100%;
+    object-fit: scale-down;
+    transition: transform 0.4s ease;
+}
+
+.img-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.hover-img {
+    &:hover {
+        img {
+            transform: scale(1.05);
+        }
+    }
+}
+
+///detail///
+.artseed-detail {
+    line-height: 1.8;
+    margin-top: 1rem;
+
+    @include mq('md') {
+        order: 3;
+    }
+
+    img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    &__ttl {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+
+        @include mq('md', min) {
+            font-size: 2.2rem;
+            margin-top: 2rem;
+        }
+    }
+
+    table {
+        border: 1px solid #ddd;
+        margin: 1rem 0;
+        width: 100%;
+        font-size: 1.3rem;
+
+        @include mq('md', min) {
+            font-size: 1.6rem;
+        }
+
+        td,
+        th {
+            border: 1px solid #ddd;
+            padding: 0.8rem;
+        }
+
+        thead tr:nth-child(1) {
+            background: $primary;
+
+            th {
+                font-weight: 500;
+                color: #FFF;
+            }
+        }
+
+
+    }
+
+    h2,
+    h3 {
+        margin: 1rem 0;
+
+        @include mq('md') {
+            font-size: 1.5rem;
+        }
+
+    }
+
+    ul {
+        list-style: disc;
+        margin-left: 4rem;
+    }
+
+    .detail-toc {
+        padding: 0.5rem 1rem;
+        border: 1px solid #ccc;
+        background: #f2f2f2;
+        margin-bottom: 1rem;
+
+        @include mq('md', min) {
+            margin-bottom: 2rem;
+            padding: 1rem 2rem;
+        }
+
+        &__ttl {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            padding-left: 2.2rem;
+
+            @include mq('md', min) {
+                font-size: 1.8rem;
+            }
+
+            &:before {
+                content: "\f03a";
+                font-family: fontawesome;
+                line-height: 1;
+                position: absolute;
+                left: 0;
+
+                @include mq('md', min) {
+                    font-size: 1.6rem;
+                }
+            }
+
+            &:after {
+                content: "\f107";
+                font-family: fontawesome;
+                line-height: 1;
+                transition: all 0.3s;
+
+                @include mq('md', min) {
+                    font-size: 1.6rem;
+                }
+            }
+
+            &.active {
+                &:after {
+                    transform: rotate(180deg);
+                }
+            }
+        }
+
+        .toc-content {
+            margin-left: 2rem;
+            display: none;
+
+            li {
+                list-style: none;
+
+                a {
+                    color: #333;
+                    font-weight: 500;
+
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.cate-description {
+    line-height: 1.7;
+}
+
+
+
+#c-loading {
+    display: none;
+
+    #orderLoading {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        top: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+            position: relative;
+            z-index: 1;
+        }
+    }
+}
+
+/* Popup nền mờ */
+.popup-message {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+
+    &.show {
+        display: flex;
+    }
+
+    /* Hộp nội dung */
+    .popup-content {
+        background: #fff;
+        border-radius: 12px;
+        padding: 25px 30px;
+        text-align: center;
+        min-width: 500px;
+        max-width: 500px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        animation: fadeInScale 0.3s ease;
+        position: relative;
+
+        /* Nút đóng */
+        #popupClose {
+            background: #007bff;
+            border: none;
+            color: white;
+            cursor: pointer;
+            width: 30px;
+            height: 29px;
+            position: absolute;
+            right: -10px;
+            display: flex;
+            top: -10px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+
+            &:hover {
+                background: #0056b3;
+            }
+        }
+    }
+
+}
+
+
+.popup-success #popupText {
+    color: #28a745;
+}
+
+.popup-error #popupText {
+    color: #dc3545;
+}
+
+.error-msg {
+    color: red;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+.pagination {
+    display: flex;
+    gap: 0.7rem;
+    margin: 2rem 0;
+    align-items: center;
+    justify-content: center;
+
+    li {
+        width: 3.5rem;
+        height: 3.5rem;
+        background: #eee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        span {
+            background: $primary;
+            color: #fff;
+            display: flex;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        a {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            background: #eee;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+    }
+}
+
+.register-form {
+    max-width: 40rem;
+    background: #fff;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        padding: 1rem;
+        border: 1px solid #ddd;
+        border-radius: 1rem;
+    }
+}
+
+.btn-primary {
+    background: #007bff;
+    border: none;
+    padding: 1rem 1.5rem;
+    color: #fff;
+    border-radius: 1rem;
+    cursor: pointer;
+}
+
+.msg-box {
+    margin-top: 1rem;
+    display: none;
+
+    .success {
+        color: green;
+    }
+
+    .error {
+        color: red;
+    }
+
+}
+
+
+
+.c-quantity {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #e5e7eb;
+    border-radius: 5rem;
+    overflow: hidden;
+    width: fit-content;
+
+    @include mq('md') {
+        height: 3.5rem;
+    }
+
+    @include mq('md', min) {
+        padding: 0.7rem 0;
+    }
+
+    input[type="number"] {
+        width: 4rem;
+        text-align: center;
+        border: none;
+        outline: none;
+        font-size: 1.5rem;
+        height: 100%;
+        appearance: textfield;
+
+        @include mq('md', min) {
+            width: 6rem;
+            font-size: 2rem;
+        }
+
+        &::-webkit-outer-spin-button,
+        &::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        & {
+            -moz-appearance: textfield;
+        }
+    }
+
+    &-btn,
+    .btn-qty {
+        width: 3.5rem;
+        height: 100%;
+        border: none;
+        cursor: pointer;
+        font-size: 1.7rem;
+        background: none;
+
+        @include mq('md', min) {
+            width: 5rem;
+            font-size: 2.3rem;
+        }
+    }
+
+    &.--view {
+
+        @include mq('md') {
+            height: 3rem;
+        }
+
+        @include mq('md', min) {
+            padding: 0.1rem 0;
+        }
+
+        input {
+
+
+            @include mq('md', min) {
+                font-size: 1.6rem;
+            }
+        }
+
+        &-btn,
+        .btn-qty {
+            font-size: 1.3rem;
+            width: 3rem;
+
+            @include mq('md', min) {
+                font-size: 2rem;
+                width: 3.5rem;
+
+            }
+        }
+
+        input[type=number] {
+            @include mq('md') {
+                width: 3rem;
+            }
+        }
+    }
+}
+
+.slick-track {
+    display: flex !important;
+}
+
+.slick-arrow {
+    width: 2.2rem;
+    height: 2.2 rem;
+    border-radius: 50%;
+    border: none;
+    background: #fff;
+    box-shadow: 1px 1px 1px #ccc;
+    color: transparent;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    cursor: pointer;
+    transition: all 0.4s;
+
+    @include mq('md', min) {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    &:hover {
+        background: $primary;
+
+        &:before {
+            color: #FFF;
+        }
+    }
+
+    &:before {
+        position: absolute;
+        content: "\f107";
+        font-size: 1rem;
+        color: #111;
+        font-family: fontawesome;
+        left: 50%;
+        top: 50%;
+        transform: translate(-25%, -50%) rotate(-90deg);
+
+        @include mq('md', min) {
+            font-size: 1.6rem;
+            transform: translate(-35%, -50%) rotate(-90deg);
+        }
+
+    }
+
+    &.slick-prev {
+        &:before {
+            transform: translate(-65%, -50%) rotate(90deg);
+        }
+    }
+
+    &.slick-next {
+        right: 0;
+    }
+}
+
+.wrap-tag {
+    margin-top: 2rem;
+
+    .section-tag {
+        margin-top: 2rem;
+    }
+}
+
+.tags {
+    display: flex;
+    gap: 0.7rem;
+    position: relative;
+    margin-top: 2rem;
+    padding-left: 2.5rem;
+
+    &:before {
+        content: "\f02c";
+        font-family: fontawesome;
+        position: absolute;
+        left: 0;
+        top: 0.2rem;
+    }
+
+    .tag-link {
+        background: $primary;
+        color: #FFF;
+        font-size: 1.5rem;
+        padding: 0 1rem;
+        border-radius: 0.3rem;
+        transition: all 0.3s;
+
+        &:hover {
+            opacity: 0.7;
+        }
+    }
+}

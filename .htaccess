@@ -1,0 +1,50 @@
+Options +FollowSymLinks
+RewriteEngine On
+RewriteBase /
+
+
+
+# =============================
+# ❗ Rewrite file .webp -> thumb.php
+# =============================
+
+# Không rewrite chính thumb.php
+RewriteCond %{REQUEST_URI} !^/thumb\.php$ [NC]
+
+# URL kết thúc bằng .webp
+RewriteCond %{REQUEST_URI} \.webp$ [NC]
+
+# Phải có width
+RewriteCond %{QUERY_STRING} (^|&)width=[0-9]+(&|$)
+
+# Phải có height
+RewriteCond %{QUERY_STRING} (^|&)height=[0-9]+(&|$)
+
+# Rewrite
+RewriteRule ^(.+)\.webp$ /thumb.php?src=$1.webp [QSA,L]
+
+# =========================================
+# TRANG ADMIN
+# =========================================
+RewriteRule ^quantri(/.*)?$ dirdoaibiet.php [L,QSA]
+# =============================
+# Các rule khác giữ nguyên
+# =============================
+
+# Trang chủ
+RewriteRule ^index\.html$ index.php [L,QSA]
+RewriteRule ^$ index.php [L,QSA]
+
+# Ngôn ngữ
+RewriteRule ^([a-z]{2})/([a-zA-Z0-9\-]+)/page/([0-9]+)/?$ index.php?lang=$1&cat1=$2&page=$3 [L,QSA]
+RewriteRule ^([a-z]{2})/([a-zA-Z0-9\-]+)/sort/([a-zA-Z0-9\-_]+)/?$ index.php?lang=$1&cat1=$2&sort=$3 [L,QSA]
+RewriteRule ^([a-z]{2})/([a-zA-Z0-9\-]+)?$ index.php?lang=$1&cat1=$2 [L,QSA]
+RewriteRule ^([a-z]{2})/tag/([a-zA-Z0-9\-]+)/?$ index.php?lang=$1&cat1=tag/$2 [L,QSA]
+
+
+# Không prefix
+RewriteRule ^([a-zA-Z0-9\-]+)/page/([0-9]+)/?$ index.php?cat1=$1&page=$2 [L,QSA]
+RewriteRule ^([a-zA-Z0-9\-]+)/sort/([a-zA-Z0-9\-_]+)/?$ index.php?cat1=$1&sort=$2 [L,QSA]
+RewriteRule ^([a-zA-Z0-9\-]+)?$ index.php?cat1=$1 [L,QSA]
+RewriteRule ^tag/([a-zA-Z0-9\-]+)/?$ index.php?cat1=tag/$1 [L,QSA]
+
